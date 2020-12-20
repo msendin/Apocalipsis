@@ -1,12 +1,12 @@
 package cat.udl.demosEP;
 
 import cat.udl.demosEP.random.RandomIntf;
-import cat.udl.demosEP.random.RandomMath;
+import cat.udl.demosEP.random.mocks.RandomNotCoincPBurnNotCoincPGROWDouble;
 
 public class Main {
     public static void main (String [] args) {
         Cell c;
-        RandomIntf random = new RandomMath();
+        RandomIntf random = new RandomNotCoincPBurnNotCoincPGROWDouble();
 
         c = new Cell();
 

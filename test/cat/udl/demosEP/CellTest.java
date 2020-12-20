@@ -1,6 +1,7 @@
 package cat.udl.demosEP;
 
 import cat.udl.demosEP.random.*;
+import cat.udl.demosEP.random.mocks.RandomNotCoincPBurnNotCoincPGROWDouble;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -15,12 +16,12 @@ class CellTest {
     @BeforeEach
     void setUp() {
         c = new Cell();
+        random = new RandomNotCoincPBurnNotCoincPGROWDouble();
+        c.setRandom(random);
     }
 
     @Test
     void stepCoincPBurnCoincPGROWTest() {
-        random = new RandomCoincPBurnCoincPGROWDouble();
-        c.setRandom(random);
         c.step(false);
         assertEquals(TREE,c.getState());
         c.step(false);
@@ -35,16 +36,12 @@ class CellTest {
 
     @Test
     void stepCoincPBurnNotCoincPGROWTest() {
-        random = new RandomCoincPBurnNotCoincPGROWDouble();
-        c.setRandom(random);
         c.step(false);
         assertEquals(EMPTY,c.getState());
     }
 
     @Test
     void stepNotCoincPBurnCoincPGROWTest() {
-        random = new RandomNotCoincPBurnCoincPGROWDouble();
-        c.setRandom(random);
         c.step(false);
         assertEquals(TREE,c.getState());
         c.step(false);
@@ -59,8 +56,6 @@ class CellTest {
 
     @Test
     void stepNotCoincPBurnNotCoincPGROWTest() {
-        random = new RandomNotCoincPBurnNotCoincPGROWDouble();
-        c.setRandom(random);
         c.step(false);
         assertEquals(EMPTY,c.getState());
     }
