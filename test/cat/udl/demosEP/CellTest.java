@@ -1,14 +1,11 @@
 package cat.udl.demosEP;
 
 import cat.udl.demosEP.random.*;
-import cat.udl.demosEP.random.mocks.RandomCoincPBurnCoincPGROWDouble;
-import cat.udl.demosEP.random.mocks.RandomCoincPBurnNotCoincPGROWDouble;
-import cat.udl.demosEP.random.mocks.RandomNotCoincPBurnCoincPGROWDouble;
-import cat.udl.demosEP.random.mocks.RandomNotCoincPBurnNotCoincPGROWDouble;
+import cat.udl.demosEP.random.mocks.RandomCoincPINFECTDouble;
+import cat.udl.demosEP.random.mocks.RandomNotCoincPINFECTDouble;
+import cat.udl.demosEP.utils.State;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import static cat.udl.demosEP.utils.State.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -22,54 +19,37 @@ class CellTest {
     }
 
     @Test
-    void stepCoincPBurnCoincPGROWTest() {
-        random = new RandomCoincPBurnCoincPGROWDouble();
+    void stepCoincPINFECTTest() {
+        random = new RandomCoincPINFECTDouble();
         c.setRandom(random);
-        c.step(false);
-        assertEquals(TREE,c.getState());
-        c.step(false);
-        assertEquals(BURNING,c.getState());
-        c.step(false);
-        assertEquals(EMPTY,c.getState());
-        c.step(true);
-        assertEquals(TREE,c.getState());
-        c.step(true);
-        assertEquals(BURNING,c.getState());
+        c.step();
+        assertEquals(State.INFECTED,c.getState());
+        c.step();
+        assertEquals(State.INFECTED,c.getState());
+        c.step();
+        assertEquals(State.INFECTED,c.getState());
+        c.step();
+        assertEquals(State.INFECTED,c.getState());
+        c.step();
+        assertEquals(State.INFECTED,c.getState());
+        c.step();
+        assertEquals(State.RECOVERED,c.getState());
     }
 
-    @Test
-    void stepCoincPBurnNotCoincPGROWTest() {
-        random = new RandomCoincPBurnNotCoincPGROWDouble();
-        c.setRandom(random);
-        c.step(false);
-        assertEquals(EMPTY,c.getState());
-        c.step(true);
-        assertEquals(EMPTY,c.getState());
-    }
 
     @Test
-    void stepNotCoincPBurnCoincPGROWTest() {
-        random = new RandomNotCoincPBurnCoincPGROWDouble();
+    void stepNotCoincPINFECTTest() {
+        random = new RandomNotCoincPINFECTDouble();
         c.setRandom(random);
-        c.step(false);
-        assertEquals(TREE,c.getState());
-        c.step(false);
-        assertEquals(TREE,c.getState());
-        c.step(true);
-        assertEquals(BURNING,c.getState());
-        c.step(true);
-        assertEquals(EMPTY,c.getState());
-        c.step(true);
-        assertEquals(TREE,c.getState());
-    }
-
-    @Test
-    void stepNotCoincPBurnNotCoincPGROWTest() {
-        random = new RandomNotCoincPBurnNotCoincPGROWDouble();
-        c.setRandom(random);
-        c.step(false);
-        assertEquals(EMPTY,c.getState());
-        c.step(false);
-        assertEquals(EMPTY,c.getState());
+        c.step();
+        assertEquals(State.SUSCEPTIBLE,c.getState());
+        c.step();
+        assertEquals(State.SUSCEPTIBLE,c.getState());
+        c.step();
+        assertEquals(State.SUSCEPTIBLE,c.getState());
+        c.step();
+        assertEquals(State.SUSCEPTIBLE,c.getState());
+        c.step();
+        assertEquals(State.SUSCEPTIBLE,c.getState());
     }
 }

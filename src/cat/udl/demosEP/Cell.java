@@ -3,53 +3,51 @@ package cat.udl.demosEP;
 import cat.udl.demosEP.random.RandomIntf;
 import cat.udl.demosEP.utils.State;
 
-import static cat.udl.demosEP.utils.Constants.PBURN;
-import static cat.udl.demosEP.utils.Constants.PGROWTH;
-import static cat.udl.demosEP.utils.State.BURNING;
-import static cat.udl.demosEP.utils.State.EMPTY;
-import static cat.udl.demosEP.utils.State.TREE;
+import static cat.udl.demosEP.utils.Constants.*;
+import static cat.udl.demosEP.utils.State.*;
 
 class Cell {
     private State state;
+    private int nDaysInf;
     private RandomIntf random;
 
     Cell() {
-        state = EMPTY;
+        state = SUSCEPTIBLE;
+        nDaysInf = 0;
     }
 
     void setRandom(RandomIntf rd) {
         random = rd;
     }
 
-    void step(boolean hasBurningNeighbour) {
-        double pb = random.nextPBURN();
-        double pg = random.nextPGROWTH();
+    void step() {
+        double pi = random.nextPINFECT();
 
-        if (state == EMPTY) {
-            if (pg == PGROWTH)
-                state = TREE;
+        if (state == SUSCEPTIBLE) {
+            if (pi == PINFECT) {
+                state = INFECTED;
+                nDaysInf++;
+            }
         }
-        else if (state == BURNING)
-            state = EMPTY;
-        else if (state == TREE) {
-            if (pb == PBURN || hasBurningNeighbour)
-                state = BURNING;
-        }
+        else if (state == INFECTED)
+            if (nDaysInf < NDAYSINF)
+                nDaysInf++;
+            else state = RECOVERED;
     }
 
     State getState() {
         return state;
     }
 
-    boolean isBurning() {
-        return (state == BURNING);
+    boolean isRecovered() {
+        return (state == RECOVERED);
     }
 
-    boolean isEmpty() {
-        return (state == EMPTY);
+    boolean isInfected() {
+        return (state == INFECTED);
     }
 
-    boolean hasTree() {
-        return (state == TREE);
+    boolean isImmune() {
+        return (state == RECOVERED);
     }
 }
