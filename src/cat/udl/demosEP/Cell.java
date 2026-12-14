@@ -20,17 +20,17 @@ class Cell {
         random = rd;
     }
 
-    void step() {
+    void step(boolean hasInfectedNeighbour) {
         double pi = random.nextPINFECT();
 
         if (state == SUSCEPTIBLE) {
-            if (pi == PINFECT) {
+            if (pi == PINFECT || hasInfectedNeighbour) {
                 state = INFECTED;
                 nDaysInf++;
             }
         }
         else if (state == INFECTED)
-            if (nDaysInf < NDAYSINF)
+            if (nDaysInf < RECOVERP)
                 nDaysInf++;
             else state = RECOVERED;
     }

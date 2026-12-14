@@ -11,8 +11,8 @@ public class Main {
     public static void main (String [] args) {
         Cell c;
         char ch;
-        Scanner sc = new Scanner(System.in);
         String s = "123f";
+        boolean hasInfectedNeighbour;
         RandomIntf random1 = new RandomMath();
         RandomIntf random2 = new RandomCoincPINFECTDouble();
         RandomIntf random3 = new RandomNotCoincPINFECTDouble();
@@ -21,6 +21,9 @@ public class Main {
 
         // Definir un bucle on mostrar les diverses opcions i poder triar entre 3 classes dobles Random.
         do {
+            System.out.println("Enter the value for hasInfectedNeighbour. Type 1 for TRUE; Any other character for FALSE ...");
+            Scanner sc = new Scanner(System.in);
+            hasInfectedNeighbour = (sc.next().charAt(0) == '1');
             System.out.println("MENU. Select one of the next options:");
             System.out.println();
             System.out.println("    1. Use java.util.Random");
@@ -47,7 +50,7 @@ public class Main {
                 }
             } while (s.indexOf(ch) == -1);
             if (ch != 'f') {
-                c.step();
+                c.step(hasInfectedNeighbour);
                 System.out.print("** New state for Cell: ");
                 System.out.println(c.getState()); System.out.println();
             }
